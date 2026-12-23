@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Social Media Presentation - Azercell Style</title>
+    <style>
+        :root {
+            --primary-purple: #5C2D91;
+            --dark-purple: #2A1047;
+            --accent-pink: #E6007E;
+            --accent-orange: #FF6B00;
+            --bg-light: #F7F5FA;
+            --text-dark: #1E1E24;
+            --text-muted: #5A5A6E;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--dark-purple) 0%, var(--primary-purple) 100%);
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            padding: 0;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100dvh;
+            max-width: 960px;
+            background: var(--white);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, var(--primary-purple), var(--accent-pink));
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .slide-counter {
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 12px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 5px;
+            background: #EAE6F2;
+            flex-shrink: 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-orange));
+            width: 20%;
+            transition: width 0.35s ease;
+        }
+
+        /* Slide Content */
+        .slides-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 22px 18px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            margin: auto 0;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-tag {
+            display: inline-block;
+            background: rgba(92, 45, 145, 0.1);
+            color: var(--primary-purple);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .slide h1 {
+            font-size: 1.55rem;
+            color: var(--dark-purple);
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+
+        .en-text {
+            font-size: 1.08rem;
+            color: var(--text-dark);
+            line-height: 1.55;
+            font-weight: 500;
+            margin-bottom: 18px;
+            border-left: 4px solid var(--accent-pink);
+            padding-left: 14px;
+        }
+
+        .az-box {
+            background: var(--bg-light);
+            border: 1px solid #E5DDF0;
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .az-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .az-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #F8F4FC, #FFFFFF);
+            border: 1px solid #E2D6F3;
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+        }
+
+        .stat-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+
+        /* Controls Bar (Mobile Optimized) */
+        .controls {
+            background: #FAFAFC;
+            border-top: 1px solid #EAE6F2;
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .audio-row, .nav-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        button {
+            flex: 1;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 12px 14px;
+            transition: transform 0.12s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-prev {
+            background: var(--white);
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .btn-next {
+            background: var(--primary-purple);
+            color: var(--white);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .btn-speak {
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-orange));
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(230, 0, 126, 0.28);
+            flex: 2;
+        }
+
+        .btn-stop {
+            background: #E4E2EC;
+            color: #333;
+            flex: 1;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Desktop & Tablet View */
+        @media (min-width: 700px) {
+            body {
+                padding: 20px;
+            }
+            .presentation-container {
+                height: auto;
+                min-height: 560px;
+                border-radius: 24px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            }
+            .header {
+                padding: 18px 32px;
+            }
+            .brand-title {
+                font-size: 1.1rem;
+            }
+            .slides-wrapper {
+                padding: 36px 48px;
+                align-items: center;
+            }
+            .slide h1 {
+                font-size: 2.2rem;
+            }
+            .en-text {
+                font-size: 1.3rem;
+                padding-left: 20px;
+            }
+            .az-text {
+                font-size: 1.05rem;
+            }
+            .stats-grid {
+                gap: 16px;
+            }
+            .stat-card {
+                padding: 16px;
+            }
+            .stat-number {
+                font-size: 1.6rem;
+            }
+            .stat-desc {
+                font-size: 0.85rem;
+            }
+            .controls {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 18px 32px;
+            }
+            .audio-row, .nav-row {
+                width: auto;
+            }
+            button {
+                flex: initial;
+                padding: 11px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    <div class="header">
+        <div class="brand-title">
+            <span class="brand-dot"></span>
+            Social Media
+        </div>
+        <div class="slide-counter" id="slideCounter">1 / 5</div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="slides-wrapper">
+        <!-- Slide 1 -->
+        <div class="slide active" data-speech="Welcome to our presentation on Social Media. Today, social media connects billions of people around the globe and shapes how we communicate, learn, and share our daily lives.">
+            <span class="slide-tag">Introduction</span>
+            <h1>The Power of Social Media</h1>
+            <p class="en-text">
+                "Welcome to our presentation on Social Media. Today, social media connects billions of people around the globe and shapes how we communicate, learn, and share our daily lives."
+            </p>
+            <div class="az-box">
+                <span class="az-label">Azərbaycanca Tərcümə</span>
+                <p class="az-text">
+                    Sosial Media haqqında təqdimatımıza xoş gəlmisiniz. Bu gün sosial media bütün dünyada milyardlarla insanı birləşdirir və ünsiyyət qurma, öyrənmə və gündəlik həyatımızı paylaşma tərzimizi formalaşdırır.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-speech="Social media plays a major role in instant communication, education, and business growth. It allows brands and individuals to reach global audiences within seconds.">
+            <span class="slide-tag">Key Impact</span>
+            <h1>Why Social Media Matters</h1>
+            <p class="en-text">
+                "Social media plays a major role in instant communication, education, and business growth. It allows brands and individuals to reach global audiences within seconds."
+            </p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">Instant</div>
+                    <div class="stat-desc">Global Chat</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Creative</div>
+                    <div class="stat-desc">Education</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Growth</div>
+                    <div class="stat-desc">Digital Reach</div>
+                </div>
+            </div>
+            <div class="az-box">
+                <span class="az-label">Azərbaycanca Tərcümə</span>
+                <p class="az-text">
+                    Sosial media ani ünsiyyət, təhsil və biznesin inkişafında mühüm rol oynayır. O, brendlərə və fərdlərə saniyələr ərzində qlobal auditoriyaya çatmağa imkan verir.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-speech="Popular platforms like Instagram, TikTok, YouTube, and LinkedIn each serve a unique purpose—from short visual stories to long-form tutorials and professional networking.">
+            <span class="slide-tag">Platforms</span>
+            <h1>Leading Platforms Today</h1>
+            <p class="en-text">
+                "Popular platforms like Instagram, TikTok, YouTube, and LinkedIn each serve a unique purpose—from short visual stories to long-form tutorials and professional networking."
+            </p>
+            <div class="az-box">
+                <span class="az-label">Azərbaycanca Tərcümə</span>
+                <p class="az-text">
+                    Instagram, TikTok, YouTube və LinkedIn kimi populyar platformaların hər biri özünəməxsus məqsədə xidmət edir — qısa vizual hekayələrdən tutmuş uzun dərsliklərə və peşəkar şəbəkələşməyə qədər.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide" data-speech="While social media offers great opportunities, it also comes with challenges such as misinformation, privacy concerns, and excessive screen time. Smart and balanced usage is essential.">
+            <span class="slide-tag">Challenges & Balance</span>
+            <h1>Using Social Media Wisely</h1>
+            <p class="en-text">
+                "While social media offers great opportunities, it also comes with challenges such as misinformation, privacy concerns, and excessive screen time. Smart and balanced usage is essential."
+            </p>
+            <div class="az-box">
+                <span class="az-label">Azərbaycanca Tərcümə</span>
+                <p class="az-text">
+                    Sosial media böyük imkanlar təqdim etsə də, dezinformasiya, məxfilik problemləri və həddindən artıq ekran vaxtı kimi çətinliklər də yaradır. Ağıllı və balanslı istifadə vacibdir.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide" data-speech="In conclusion, social media is a powerful tool when used responsibly. Stay creative, stay safe online, and thank you for listening to our presentation!">
+            <span class="slide-tag">Conclusion</span>
+            <h1>Thank You!</h1>
+            <p class="en-text">
+                "In conclusion, social media is a powerful tool when used responsibly. Stay creative, stay safe online, and thank you for listening to our presentation!"
+            </p>
+            <div class="az-box">
+                <span class="az-label">Azərbaycanca Tərcümə</span>
+                <p class="az-text">
+                    Nəticə olaraq, sosial media məsuliyyətlə istifadə edildikdə güclü bir vasitədir. Yaradıcı olun, onlayn təhlükəsizliyinizə diqqət edin və təqdimatımızı dinlədiyiniz üçün təşəkkür edirik!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="audio-row">
+            <button class="btn-speak" onclick="speakCurrentSlide()">🔊 Səsləndir (EN)</button>
+            <button class="btn-stop" onclick="stopSpeech()">⏹ Dayandır</button>
+        </div>
+        <div class="nav-row">
+            <button class="btn-prev" id="prevBtn" onclick="changeSlide(-1)">← Əvvəlki</button>
+            <button class="btn-next" id="nextBtn" onclick="changeSlide(1)">Növbəti →</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateUI() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+
+        slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+        progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(direction) {
+        stopSpeech();
+        currentSlide += direction;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        updateUI();
+    }
+
+    function speakCurrentSlide() {
+        stopSpeech();
+        const text = slides[currentSlide].getAttribute('data-speech');
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert('Brauzeriniz səsləndirmə (Text-to-Speech) funksiyasını dəstəkləmir.');
+        }
+    }
+
+    function stopSpeech() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+    }
+
+    // Klaviatura oxları ilə idarəetmə
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    updateUI();
+</script>
+
+</body>
+</html>
